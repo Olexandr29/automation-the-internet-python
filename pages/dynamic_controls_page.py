@@ -1,4 +1,5 @@
 from pages.base_page import BasePage
+from pages.components.footer_component import FooterComponent
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -22,14 +23,16 @@ class DynamicControlsPage(BasePage):
             "input" : (By.XPATH, "//input[@type='text']"),
             "enable_btn" : (By.XPATH, "//button[text()='Enable']"),
             "disable_btn" : (By.XPATH, "//button[text()='Disable']"),
-            "footer" : (By.XPATH, "//div[@style='text-align: center;']"),
-            "selenium" : (By.LINK_TEXT, "Elemental Selenium"),
-            "sauce_labs" : (By.LINK_TEXT, "Sauce Labs"),
             "loading" : (By.XPATH, "//div[@id='loading']"),
             "progress_bar" : (By.XPATH, "//img[@src='/img/ajax-loader.gif']"),
             "just_txt_of_checkbox" : (By.XPATH, "//div[text()=' A checkbox']"),
             "btn" : (By.TAG_NAME, "button")
         }
+
+        self.footer = FooterComponent(driver, timeout)
+
+    def get_footer(self):
+        return self.footer
 
     def get_document_ready_state(self):
         ready_state = self.driver.execute_script("return document.readyState")
@@ -87,19 +90,6 @@ class DynamicControlsPage(BasePage):
     def get_enable_btn_text(self):
         return self.get_text(self.locators["enable_btn"])
     
-    def is_footer_displayed(self):
-        with Reporter.step("Observe the Footer visibility"):
-            return self.is_visible(self.locators["footer"])
-
-    def get_footer_text(self):
-        return self.get_text(self.locators["footer"])
-
-    def is_elemental_selenium_link_displayed(self):
-        return self.is_visible(self.locators["selenium"])
-
-    def is_sauce_labs_link_displayed(self):
-        return self.is_visible(self.locators["sauce_labs"])
-
     def is_checkbox_checked(self):
         checkbox_el = self.find(self.locators["check_box"])
         return checkbox_el.is_selected()
