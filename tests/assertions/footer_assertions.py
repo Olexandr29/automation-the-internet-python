@@ -16,3 +16,4 @@ class FooterAssertions:
         assert footer.get_footer_link_sauce_labs_text() == FooterData.FOOTER_LINK_SAUCE_LABS, f"The link text is not '{FooterData.FOOTER_LINK_SAUCE_LABS}' "
         # but equal {self.broken_images_page.get_footer_link_sauce_labs_text()}"
         
+        

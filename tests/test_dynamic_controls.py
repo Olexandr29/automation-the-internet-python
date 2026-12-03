@@ -1,4 +1,5 @@
 from tests.base_test import BaseTest, pytest
+from tests.assertions.footer_assertions import FooterAssertions
 from pages.dynamic_controls_page import DynamicControlsPage
 from test_data.dynamic_controls_data import DynamicControlsData
 import allure
@@ -11,6 +12,8 @@ class TestDynamicControls(BaseTest):
     @pytest.fixture(autouse=True)
     def setup_dynamic_controls(self, setup_test):
         self.dynamic_controls_page = self.home_page.open_dynamic_controls_page()
+
+        self.footer_assertion = FooterAssertions()
 
     def _verify_state_after_click_on_add_btn(self):  
             assert self.dynamic_controls_page.is_wait_text_displayed() is True
@@ -80,12 +83,9 @@ class TestDynamicControls(BaseTest):
         with Reporter.step("Observe the 'Enable' button visibillity"):
                 assert self.dynamic_controls_page.is_enable_btn_displayed() is True
         assert self.dynamic_controls_page.get_enable_btn_text() == DynamicControlsData.ENABLE_BUTTON_TITLE
-
-        assert self.dynamic_controls_page.is_footer_displayed() is True
-        assert self.dynamic_controls_page.get_footer_text() == DynamicControlsData.FOOTER
+        
         with Reporter.step("Observe the Footer links visibillity"):
-                assert self.dynamic_controls_page.is_elemental_selenium_link_displayed() is True
-                assert self.dynamic_controls_page.is_sauce_labs_link_displayed() is True
+                self.footer_assertion.generalFooterAssertions(self.dynamic_controls_page.get_footer())
 
     @pytest.mark.smoke
     def test_TC39_verify_checkbox_initial_state_and_changes(self):

@@ -31,3 +31,5 @@ class FooterComponent(BasePage):
     
     def get_footer_link_sauce_labs_text(self):
         return self.get_text(self.locators["footer_link_sauce_labs"])    
+
+
