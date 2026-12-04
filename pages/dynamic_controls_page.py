@@ -38,19 +38,13 @@ class DynamicControlsPage(BasePage):
         ready_state = self.driver.execute_script("return document.readyState")
         return ready_state
 
-    def is_header_displayed(self):
+    def is_header_displayed(self, expectedHeader):
         with Reporter.step("Observe the Header visibility"):
-            return self.is_visible(self.locators["header"])
+            return self.is_correct_element_displayed(self.locators["header"], expectedHeader);
 
-    def get_header_text(self):
-        return self.get_text(self.locators["header"])
-
-    def is_paragraph_displayed(self):
+    def is_paragraph_displayed(self, expectdParagraph):
         with Reporter.step("Observe the page description visibility"):
-            return self.is_visible(self.locators["paragraph"])
-
-    def get_paragraph_text(self):
-        return self.get_text(self.locators["paragraph"])
+            return self.is_correct_element_displayed(self.locators["paragraph"], expectdParagraph);
 
     def is_subheader_remove_add_displayed(self):
         with Reporter.step("Observe the Checkbox section visibility"):
@@ -68,28 +62,19 @@ class DynamicControlsPage(BasePage):
     def get_checkbox_text(self):
         return self.get_text(self.locators["checkbox"])
 
-    def is_remove_btn_displayed(self):
-        return self.is_visible(self.locators["remove_btn"])
+    def is_remove_btn_displayed(self, expectedBtnTitle):
+        return self.is_correct_element_displayed(self.locators["remove_btn"], expectedBtnTitle)
 
-    def get_rmv_btn_text(self):
-        return self.get_text(self.locators["remove_btn"])
-
-    def is_subheader_enable_disable_displayed(self):
+    def is_subheader_enable_disable_displayed(self, expectedSubheader):
         with Reporter.step("Observe the Input section visibility"):
-            return self.is_visible(self.locators["enable_disable_subheader"])
-    
-    def get_subheader_enable_disable_text(self):
-        return self.get_text(self.locators["enable_disable_subheader"])
+            return self.is_correct_element_displayed(self.locators["enable_disable_subheader"], expectedSubheader)
 
     def is_input_displayed(self):
         return self.is_visible(self.locators["input"])
 
-    def is_enable_btn_displayed(self):
-        return self.is_visible(self.locators["enable_btn"])
+    def is_enable_btn_displayed(self, expectedBtnTitle):
+        return self.is_correct_element_displayed(self.locators["enable_btn"], expectedBtnTitle)
 
-    def get_enable_btn_text(self):
-        return self.get_text(self.locators["enable_btn"])
-    
     def is_checkbox_checked(self):
         checkbox_el = self.find(self.locators["check_box"])
         return checkbox_el.is_selected()
@@ -102,11 +87,8 @@ class DynamicControlsPage(BasePage):
         with Reporter.step("Click on the Remove button"):
             return self.click(self.locators["remove_btn"])
 
-    def is_wait_text_displayed(self):
-        return self.is_visible(self.locators["loading"])
-
-    def get_wait_text(self):
-        return self.get_text(self.locators["loading"])
+    def is_wait_text_displayed(self, expectedText):
+        return self.is_correct_element_displayed(self.locators["loading"], expectedText)
 
     def is_progress_bar_displayed(self):
         return WebDriverWait(self.driver, 10).until(
@@ -121,11 +103,8 @@ class DynamicControlsPage(BasePage):
         self.wait_until_element_absent(self.locators["remove_btn"])
         return self.is_element_absent_or_hidden(self.locators["remove_btn"])
 
-    def is_add_btn_displayed(self):
-        return self.is_visible(self.locators["add_btn"])
-
-    def get_add_btn_text(self):
-        return self.get_text(self.locators["add_btn"])
+    def is_add_btn_displayed(self, expectedBtnTitle):
+        return self.is_correct_element_displayed(self.locators["add_btn"], expectedBtnTitle) 
 
     def is_text_displayed_under_button(self):
         return self.is_visible(self.locators["text_under_btn"])
@@ -164,11 +143,9 @@ class DynamicControlsPage(BasePage):
     def wait_until_enable_btn_absent(self):
         return self.wait_until_element_absent(self.locators["enable_btn"])
 
-    def is_disable_btn_displayed(self):
-        return self.find(self.locators["disable_btn"]).is_displayed()
 
-    def get_disable_btn_text(self):
-        return self.get_text(self.locators["disable_btn"])
+    def is_disable_btn_displayed(self, expectedBtnTitle):
+        return self.is_correct_element_displayed(self.locators["disable_btn"], expectedBtnTitle);
     
     def wait_until_input_is_enabled(self):
         return self.wait_until_element_is_enabled(self.locators["input"])

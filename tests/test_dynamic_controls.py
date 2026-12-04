@@ -16,40 +16,33 @@ class TestDynamicControls(BaseTest):
         self.footer_assertion = FooterAssertions()
 
     def _verify_state_after_click_on_add_btn(self):  
-            assert self.dynamic_controls_page.is_wait_text_displayed() is True
-            assert self.dynamic_controls_page.get_wait_text() == DynamicControlsData.WAIT_TEXT
+            assert self.dynamic_controls_page.is_wait_text_displayed(DynamicControlsData.WAIT_TEXT) is True
             assert self.dynamic_controls_page.is_progress_bar_displayed() is True
             assert self.dynamic_controls_page.is_checkbox_displayed() is True
             assert self.dynamic_controls_page.wait_until_add_btn_absent_or_hidden() is True
-            assert self.dynamic_controls_page.is_remove_btn_displayed() is True
-            assert self.dynamic_controls_page.get_rmv_btn_text() == DynamicControlsData.REMOVE_BUTTON_TITLE
+            assert self.dynamic_controls_page.is_remove_btn_displayed(DynamicControlsData.REMOVE_BUTTON_TITLE) is True
             assert self.dynamic_controls_page.is_text_displayed_under_button() is True
     
     def _verify_state_after_click_on_remove_btn(self):
-            assert self.dynamic_controls_page.is_wait_text_displayed() is True
-            assert self.dynamic_controls_page.get_wait_text() == DynamicControlsData.WAIT_TEXT
+            assert self.dynamic_controls_page.is_wait_text_displayed(DynamicControlsData.WAIT_TEXT) is True
             assert self.dynamic_controls_page.is_progress_bar_displayed() is True
             assert self.dynamic_controls_page.wait_until_checkbox_absent_or_hidden() is True
             assert self.dynamic_controls_page.wait_until_remove_btn_absent_or_hidden() is True
-            assert self.dynamic_controls_page.is_add_btn_displayed() is True
-            assert self.dynamic_controls_page.get_add_btn_text() == DynamicControlsData.ADD_BUTTON_TITLE
+            assert self.dynamic_controls_page.is_add_btn_displayed(DynamicControlsData.ADD_BUTTON_TITLE) is True
             assert self.dynamic_controls_page.is_text_displayed_under_button() is True
    
     def _verify_state_after_click_on_enable_btn(self):
-            assert self.dynamic_controls_page.is_wait_text_displayed() is True
-            assert self.dynamic_controls_page.get_wait_text() == DynamicControlsData.WAIT_TEXT 
+            assert self.dynamic_controls_page.is_wait_text_displayed(DynamicControlsData.WAIT_TEXT) is True
             assert self.dynamic_controls_page.is_progress_bar_displayed() is True
             assert self.dynamic_controls_page.wait_until_input_is_enabled() is True
-            assert self.dynamic_controls_page.is_disable_btn_displayed() is True
-            assert self.dynamic_controls_page.get_disable_btn_text() == DynamicControlsData.DISABLE_BUTTON_TITLE
+            assert self.dynamic_controls_page.is_disable_btn_displayed(DynamicControlsData.DISABLE_BUTTON_TITLE) is True
             assert self.dynamic_controls_page.get_text_under_btn() == DynamicControlsData.TEXT_AFTER_ENABLE
     
     def _verify_state_after_click_on_disable_btn(self):
-            assert self.dynamic_controls_page.is_wait_text_displayed() is True
-            assert self.dynamic_controls_page.get_wait_text() == DynamicControlsData.WAIT_TEXT
+            assert self.dynamic_controls_page.is_wait_text_displayed(DynamicControlsData.WAIT_TEXT) is True
             assert self.dynamic_controls_page.is_progress_bar_displayed() is True
             assert self.dynamic_controls_page.wait_until_input_is_disabled() is True 
-            assert self.dynamic_controls_page.get_enable_btn_text() == DynamicControlsData.ENABLE_BUTTON_TITLE
+            assert self.dynamic_controls_page.is_enable_btn_displayed(DynamicControlsData.ENABLE_BUTTON_TITLE) is True
             assert self.dynamic_controls_page.get_text_under_btn() == DynamicControlsData.TEXT_AFTER_DISABLE
       
     
@@ -58,12 +51,9 @@ class TestDynamicControls(BaseTest):
         with Reporter.step("Open Dynamic Controls page"):
                 assert self.driver.current_url == f"{self.base_url}{DynamicControlsData.URL}"
         assert self.dynamic_controls_page.get_document_ready_state() == "complete"
+        assert self.dynamic_controls_page.is_header_displayed(DynamicControlsData.HEADER) is True
         
-        assert self.dynamic_controls_page.is_header_displayed() is True
-        assert self.dynamic_controls_page.get_header_text() == DynamicControlsData.HEADER
-
-        assert self.dynamic_controls_page.is_paragraph_displayed() is True
-        assert self.dynamic_controls_page.get_paragraph_text() == DynamicControlsData.PARAGRAPH
+        assert self.dynamic_controls_page.is_paragraph_displayed(DynamicControlsData.PARAGRAPH) is True
         assert self.dynamic_controls_page.is_subheader_remove_add_displayed() is True
         assert self.dynamic_controls_page.get_subheader_remove_add_text() == DynamicControlsData.TITLE_OF_CHECKBOX_SECTION
 
@@ -72,17 +62,13 @@ class TestDynamicControls(BaseTest):
                 assert self.dynamic_controls_page.is_checkbox_displayed() is True
         assert self.dynamic_controls_page.get_checkbox_text() == DynamicControlsData.CHECKBOX_TITLE
         with Reporter.step("Observe the 'Remove' button visibillity"):
-                assert self.dynamic_controls_page.is_remove_btn_displayed() is True
-        assert self.dynamic_controls_page.get_rmv_btn_text() == DynamicControlsData.REMOVE_BUTTON_TITLE
-
-        assert self.dynamic_controls_page.is_subheader_enable_disable_displayed() is True
-        assert self.dynamic_controls_page.get_subheader_enable_disable_text() == DynamicControlsData.TITLE_OF_INPUT_SECTION
+                assert self.dynamic_controls_page.is_remove_btn_displayed(DynamicControlsData.REMOVE_BUTTON_TITLE) is True
+        assert self.dynamic_controls_page.is_subheader_enable_disable_displayed(DynamicControlsData.TITLE_OF_INPUT_SECTION) is True
         with Reporter.step("Observe the Input field visibillity"):
                 assert self.dynamic_controls_page.is_input_displayed() is True
         
         with Reporter.step("Observe the 'Enable' button visibillity"):
-                assert self.dynamic_controls_page.is_enable_btn_displayed() is True
-        assert self.dynamic_controls_page.get_enable_btn_text() == DynamicControlsData.ENABLE_BUTTON_TITLE
+                assert self.dynamic_controls_page.is_enable_btn_displayed(DynamicControlsData.ENABLE_BUTTON_TITLE) is True
         
         with Reporter.step("Observe the Footer links visibillity"):
                 self.footer_assertion.generalFooterAssertions(self.dynamic_controls_page.get_footer())
@@ -170,8 +156,7 @@ class TestDynamicControls(BaseTest):
 
         self.dynamic_controls_page.enter_to_input_field(DynamicControlsData.INPUT_TEXT_MIXED_CASE)
         assert self.dynamic_controls_page.get_input_text() == DynamicControlsData.INPUT_TEXT_MIXED_CASE
-        assert self.dynamic_controls_page.is_disable_btn_displayed() is True
-        assert self.dynamic_controls_page.get_disable_btn_text() == DynamicControlsData.DISABLE_BUTTON_TITLE
+        assert self.dynamic_controls_page.is_disable_btn_displayed(DynamicControlsData.DISABLE_BUTTON_TITLE) is True
         
         self.dynamic_controls_page.click_on_disable_btn()
         self._verify_state_after_click_on_disable_btn()        
@@ -186,8 +171,7 @@ class TestDynamicControls(BaseTest):
                 self.driver.refresh()
         assert self.dynamic_controls_page.is_checkbox_displayed() is True
         assert self.dynamic_controls_page.is_checkbox_checked() is DynamicControlsData.INITIAL_CHECKBOX_STATE
-        assert self.dynamic_controls_page.is_remove_btn_displayed() is True
-        assert self.dynamic_controls_page.get_rmv_btn_text() == DynamicControlsData.REMOVE_BUTTON_TITLE 
+        assert self.dynamic_controls_page.is_remove_btn_displayed(DynamicControlsData.REMOVE_BUTTON_TITLE) is True
 
         self.dynamic_controls_page.click_on_checkbox()
         assert self.dynamic_controls_page.is_checkbox_checked() is True
@@ -204,8 +188,7 @@ class TestDynamicControls(BaseTest):
         with Reporter.step("Click the browser Refresh button"):
                 self.driver.refresh()
         assert self.dynamic_controls_page.is_checkbox_checked() is DynamicControlsData.INITIAL_CHECKBOX_STATE
-        assert self.dynamic_controls_page.is_remove_btn_displayed() is True
-        assert self.dynamic_controls_page.get_rmv_btn_text() == DynamicControlsData.REMOVE_BUTTON_TITLE
+        assert self.dynamic_controls_page.is_remove_btn_displayed(DynamicControlsData.REMOVE_BUTTON_TITLE) is True
 
     def test_TC44_verify_Iput_field_section_state_after_refresh(self):
         self.dynamic_controls_page.click_on_enable_btn()
@@ -214,8 +197,7 @@ class TestDynamicControls(BaseTest):
         with Reporter.step("Click the browser Refresh button"):
                 self.driver.refresh()
         assert self.dynamic_controls_page.is_input_field_enabled() is DynamicControlsData.INITIAL_INPUT_STATE         
-        assert self.dynamic_controls_page.is_enable_btn_displayed() is True
-        assert self.dynamic_controls_page.get_enable_btn_text() == DynamicControlsData.ENABLE_BUTTON_TITLE 
+        assert self.dynamic_controls_page.is_enable_btn_displayed(DynamicControlsData.ENABLE_BUTTON_TITLE) is True
 
         self.dynamic_controls_page.click_on_enable_btn()
         self._verify_state_after_click_on_enable_btn()
@@ -229,7 +211,7 @@ class TestDynamicControls(BaseTest):
         with Reporter.step("Click the browser Refresh button"):
                 self.driver.refresh()
         assert self.dynamic_controls_page.is_input_field_enabled() is DynamicControlsData.INITIAL_INPUT_STATE
-        assert self.dynamic_controls_page.get_enable_btn_text() == DynamicControlsData.ENABLE_BUTTON_TITLE
+        assert self.dynamic_controls_page.is_enable_btn_displayed(DynamicControlsData.ENABLE_BUTTON_TITLE) is True
 
     def test_TC45_navigate_select_and_change_checkbox_section_state_using_keyboard(self):
         self.dynamic_controls_page.focus_checkbox()

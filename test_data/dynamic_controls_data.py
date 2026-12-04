@@ -22,5 +22,4 @@ class DynamicControlsData:
     INPUT_TEXT_SPECIAL_CHAR_AT_START = "$And40"
     TEXT_AFTER_ENABLE = "It's enabled!"
     TEXT_AFTER_DISABLE = "It's disabled!"
-    FOOTER = "Powered by Elemental Selenium and Sauce Labs"
     WAIT_TEXT= "Wait for it..."

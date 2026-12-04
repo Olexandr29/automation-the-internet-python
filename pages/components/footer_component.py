@@ -12,24 +12,14 @@ class FooterComponent(BasePage):
             "footer_link_sauce_labs" : (By.LINK_TEXT, "Sauce Labs")
         }
 
-    def is_footer_displayed(self):
+    def is_footer_displayed(self, expectedFooter):
         with Reporter.step("Observe the Footer visibillity"):
-            return self.is_visible(self.locators["footer"])
-    
-    def get_footer_text(self):
-        return self.get_text(self.locators["footer"])
+            return self.is_correct_element_displayed(self.locators["footer"], expectedFooter)
 
-    def is_footer_link_selenium_displayed(self):
+    def is_footer_link_selenium_displayed(self, expectedLink):
         with Reporter.step("Observe the Footer Links visibillity"):
-            return self.is_visible(self.locators["footer_link_selenium"])
+            return self.is_correct_element_displayed(self.locators["footer_link_selenium"], expectedLink)
 
-    def get_footer_link_selenium_text(self):
-        return self.get_text(self.locators["footer_link_selenium"])
-
-    def is_footer_link_sauce_labs_displayed(self):
-        return self.is_visible(self.locators["footer_link_sauce_labs"])
-    
-    def get_footer_link_sauce_labs_text(self):
-        return self.get_text(self.locators["footer_link_sauce_labs"])    
-
+    def is_footer_link_sauce_labs_displayed(self, expectedLink):
+        return self.is_correct_element_displayed(self.locators["footer_link_sauce_labs"], expectedLink)
 
