@@ -88,4 +88,6 @@ class BasePage:
             elements = self.driver.find_elements(*locator)
             return len(elements) == 0 or not elements[0].is_displayed()
 
+    def is_correct_element_displayed(self, locator, expectedResult):
+            return self.is_visible(locator) and self.get_text(locator) == expectedResult;
     
