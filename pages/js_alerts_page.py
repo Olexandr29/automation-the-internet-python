@@ -8,8 +8,13 @@ class JavaScriptAlertsPage(BasePage):
 
         self.locators = {
             "header" : (By.CSS_SELECTOR, "a.home-link"),
-            "heading" : (By.XPATH, ""),
-            "paragraph" : (By.XPATH, "")
+            "h3_heading" : (By.TAG_NAME, "h3"),
+            "paragraph" : (By.XPATH, "//p[starts-with(text(), 'Here are')]"),
+            "buttons" : (By.TAG_NAME, "button"),
+            "alert_btn" : (By.XPATH, "//button[text()='Click for JS Alert']"),
+            "confirm_btn" : (By.XPATH, "//button[text()='Click for JS Confirm']"),
+            "prompt_btn" : (By.XPATH, "//button[text()='Click for JS Prompt']"),
+            "h4_heading" : (By.TAG_NAME, "h4")
         }
 
         self.footer = FooterComponent(driver, timeout)
@@ -47,3 +52,25 @@ class JavaScriptAlertsPage(BasePage):
 
     def is_header_text_correct(self, expected_header_text):
           return self.get_header_after_part() == expected_header_text
+
+    def is_correct_h3_heading_displayed(self, expected_heading):
+          return self.is_correct_element_displayed(self.locators["h3_heading"], expected_heading)
+
+    def is_correcte_paragraph_displayed(self, expected_paragraph):
+          return self.is_correct_element_displayed(self.locators["paragraph"], expected_paragraph)
+
+    def get_buttons_amount(self):
+          return self.get_amount_of_elements(self.locators["buttons"])
+
+    def is_correct_alert_btn_displayed(self, expected_btn_title):
+          return self.is_correct_element_displayed(self.locators["alert_btn"], expected_btn_title)
+
+    def is_correct_confirm_btn_displayed(self, expected_btn_title):
+          return self.is_correct_element_displayed(self.locators["confirm_btn"], expected_btn_title)
+
+    def is_correct_prompt_btn_displayed(self, expected_btn_title):
+          return self.is_correct_element_displayed(self.locators["prompt_btn"], expected_btn_title)
+
+    def is_correct_h4_heading_displayed(self, expected_headig):
+          return self.is_correct_element_displayed(self.locators["h4_heading"], expected_headig)
+    
