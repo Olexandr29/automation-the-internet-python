@@ -83,7 +83,7 @@ class JavaScriptAlertsPage(BasePage):
          self.wait.until(EC.alert_is_present())
 
     def get_result_message(self):
-          return self.get_text(self.locators["result"])
+          return self.get_text_content(self.locators["result"])
 
     def open_js_confirm(self):
           self.click(self.locators["confirm_btn"])

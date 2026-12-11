@@ -43,6 +43,10 @@ class BasePage:
         element = self.find(locator)
         return element.text
 
+    def get_text_content(self, locator):
+        element = self.find(locator)
+        return element.get_property("textContent")
+
     def get_attributte_value(self, locator):
             webelement = self.find(locator)
             return webelement.get_attribute("value")

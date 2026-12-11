@@ -17,24 +17,21 @@ class JSAlertsData:
     ALERT_RESULT_MSG = "You successfully clicked an alert"
     CONFIRM_OK_RESULT_MSG = "You clicked: Ok"
     CONFIRM_CENCEL_RESULT_MSG = "You clicked: Cancel"
-    PROMPT_OK_RESULT_MSG = "You entered:"
+    START_PART_OF_PROMPT_RESULT_MSG = "You entered:"
 
-
-
-    # PROMPT_INPUT_VALUES = [
-    #     "",
-    #     "   ",
-    #     "  Hello",
-    #     "Hello  ",
-    #     "1234567890",
-    #     "!@#$%^&*()_+",
-    #     "Hello World",
-    #     "Привіт, всім!",
-    #     "Test123! Привіт",
-    #     "A" * 1000,
-    #     "' OR '1'='1",
-    #     "<script>alert('xss')</script>"
-    # ]
+    PROMPT_INPUT_VALUES = [
+        "",
+        "   ",
+        "  Hello",
+        "Hello  ",
+        "1234567890",
+        "!@#$%^&*()_+",
+        "Hello World",
+        "Привіт, всім!",
+        "Test123! Привіт",
+        "A" * 1000,
+        "' OR '1'='1",
+    ]
 
 
 

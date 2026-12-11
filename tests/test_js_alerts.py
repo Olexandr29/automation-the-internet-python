@@ -57,11 +57,20 @@ class TestJavaScriptAlerts(BaseTest):
         assert self.js_alerts_page.get_result_message() == "You entered: Hello", "The prompt result text is wrong"
     
 
-    # @pytest.mark.parametrize(
-    #     "input_value",
-    #     JSAlertsData.PROMPT_INPUT_VALUES
-    # )
-    # def test_TC53_Verify_JS_Prompt_input_field_with_different_input_values(self):
+    @pytest.mark.parametrize(
+        "input_value",
+        JSAlertsData.PROMPT_INPUT_VALUES
+    )
+    def test_TC53_Verify_JS_Prompt_input_field_with_different_input_values(self, input_value):
+        self.js_alerts_page.open_js_prompt()
+        self.js_alerts_page.wait_popup_opened()
+        prompt = self.driver.switch_to.alert
+        assert prompt.text == JSAlertsData.PROMPT_POPUP_TXT, "The prompt pop-up text is wrong"
+        prompt.send_keys(input_value)
+        prompt.accept()
+        expected_result = f"You entered: {input_value}"
+        assert self.js_alerts_page.get_result_message() == expected_result, f"Incorrect result for input: {repr(input_value)}"
+
 
 
 
