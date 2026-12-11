@@ -11,4 +11,30 @@ class JSAlertsData:
     CONFIRM_BTN_TITLE = "Click for JS Confirm"
     PROMPT_BTN_TITLE = "Click for JS Prompt"
     H4_HEADING = "Result:"
+    ALERT_POPUP_TXT = "I am a JS Alert"
+    CONFIRM_POPUP_TXT = "I am a JS Confirm"
+    PROMPT_POPUP_TXT = "I am a JS prompt"
+    ALERT_RESULT_MSG = "You successfully clicked an alert"
+    CONFIRM_OK_RESULT_MSG = "You clicked: Ok"
+    CONFIRM_CENCEL_RESULT_MSG = "You clicked: Cancel"
+    PROMPT_OK_RESULT_MSG = "You entered:"
+
+
+
+    # PROMPT_INPUT_VALUES = [
+    #     "",
+    #     "   ",
+    #     "  Hello",
+    #     "Hello  ",
+    #     "1234567890",
+    #     "!@#$%^&*()_+",
+    #     "Hello World",
+    #     "Привіт, всім!",
+    #     "Test123! Привіт",
+    #     "A" * 1000,
+    #     "' OR '1'='1",
+    #     "<script>alert('xss')</script>"
+    # ]
+
+
 

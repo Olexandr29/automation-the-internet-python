@@ -1,6 +1,7 @@
 from pages.base_page import BasePage
 from selenium.webdriver.common.by import By
 from pages.components.footer_component import FooterComponent
+from selenium.webdriver.support import expected_conditions as EC
 
 class JavaScriptAlertsPage(BasePage):
     def __init__(self, driver, timeout=10):
@@ -14,7 +15,8 @@ class JavaScriptAlertsPage(BasePage):
             "alert_btn" : (By.XPATH, "//button[text()='Click for JS Alert']"),
             "confirm_btn" : (By.XPATH, "//button[text()='Click for JS Confirm']"),
             "prompt_btn" : (By.XPATH, "//button[text()='Click for JS Prompt']"),
-            "h4_heading" : (By.TAG_NAME, "h4")
+            "h4_heading" : (By.TAG_NAME, "h4"),
+            "result" : (By.ID, "result")
         }
 
         self.footer = FooterComponent(driver, timeout)
@@ -73,4 +75,20 @@ class JavaScriptAlertsPage(BasePage):
 
     def is_correct_h4_heading_displayed(self, expected_headig):
           return self.is_correct_element_displayed(self.locators["h4_heading"], expected_headig)
+
+    def open_js_alert(self):
+          self.click(self.locators["alert_btn"])
+
+    def wait_popup_opened(self):
+         self.wait.until(EC.alert_is_present())
+
+    def get_result_message(self):
+          return self.get_text(self.locators["result"])
+
+    def open_js_confirm(self):
+          self.click(self.locators["confirm_btn"])
+
+    def open_js_prompt(self):
+              self.click(self.locators["prompt_btn"])
+
     

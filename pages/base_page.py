@@ -108,4 +108,5 @@ class BasePage:
             )
 
             return content.strip('"') if content else content
+
     

@@ -25,3 +25,43 @@ class TestJavaScriptAlerts(BaseTest):
         assert self.js_alerts_page.is_correct_prompt_btn_displayed(JSAlertsData.PROMPT_BTN_TITLE) == True, "The prompt button is not correct or not displayed"
         assert self.js_alerts_page.is_correct_h4_heading_displayed(JSAlertsData.H4_HEADING) == True, "The h4 heading is not correct or not displayed"
         self.footer_assertion.generalFooterAssertions(self.js_alerts_page.get_footer())
+
+    def test_TC48_Verify_JS_Alert(self):
+        self.js_alerts_page.open_js_alert()
+        self.js_alerts_page.wait_popup_opened()
+        alert = self.driver.switch_to.alert
+        assert alert.text == JSAlertsData.ALERT_POPUP_TXT, "The alert pop-up text is wrong"
+        alert.accept()
+        assert self.js_alerts_page.get_result_message() == JSAlertsData.ALERT_RESULT_MSG, "The alert result text is wrong"
+
+    def test_TC49_Verify_JS_Confirm(self):
+        self.js_alerts_page.open_js_confirm()
+        self.js_alerts_page.wait_popup_opened()
+        confirm = self.driver.switch_to.alert
+        assert confirm.text == JSAlertsData.CONFIRM_POPUP_TXT, "The confirm pop-up text is wrong"
+        confirm.accept()
+        assert self.js_alerts_page.get_result_message() == JSAlertsData.CONFIRM_OK_RESULT_MSG, "The confirm positive result text is wrong"
+        self.js_alerts_page.open_js_confirm()
+        self.js_alerts_page.wait_popup_opened()
+        assert confirm.text == JSAlertsData.CONFIRM_POPUP_TXT, "The confirm pop-up text is wrong"
+        confirm.dismiss()
+        assert self.js_alerts_page.get_result_message() == JSAlertsData.CONFIRM_CENCEL_RESULT_MSG, "The confirm negative result text is wrong"
+
+    def test_TC50_Verify_JS_Prompt(self):
+        self.js_alerts_page.open_js_prompt()
+        self.js_alerts_page.wait_popup_opened()
+        prompt = self.driver.switch_to.alert
+        assert prompt.text == JSAlertsData.PROMPT_POPUP_TXT, "The prompt pop-up text is wrong"
+        prompt.send_keys("Hello")
+        prompt.accept()
+        assert self.js_alerts_page.get_result_message() == "You entered: Hello", "The prompt result text is wrong"
+    
+
+    # @pytest.mark.parametrize(
+    #     "input_value",
+    #     JSAlertsData.PROMPT_INPUT_VALUES
+    # )
+    # def test_TC53_Verify_JS_Prompt_input_field_with_different_input_values(self):
+
+
+
