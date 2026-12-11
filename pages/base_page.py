@@ -43,6 +43,10 @@ class BasePage:
         element = self.find(locator)
         return element.text
 
+    def get_text_content(self, locator):
+        element = self.find(locator)
+        return element.get_property("textContent")
+
     def get_attributte_value(self, locator):
             webelement = self.find(locator)
             return webelement.get_attribute("value")
@@ -90,4 +94,23 @@ class BasePage:
 
     def is_correct_element_displayed(self, locator, expectedResult):
             return self.is_visible(locator) and self.get_text(locator) == expectedResult;
+
+    def get_document_ready_state(self):
+            ready_state = self.driver.execute_script("return document.readyState")
+            return ready_state
+
+    def get_pseudo_element_content(self, locator, pseudo_element):
+            element = self.find(locator)
+            content = self.driver.execute_script(
+                """
+                return window.getComputedStyle(
+                arguments[0], arguments[1]
+                ).content;
+                """,
+                element,
+                pseudo_element
+            )
+
+            return content.strip('"') if content else content
+
     

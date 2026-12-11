@@ -1,0 +1,76 @@
+from tests.base_test import BaseTest, pytest
+from pages.js_alerts_page import JavaScriptAlertsPage
+from pages.components.footer_component import FooterComponent
+from tests.assertions.footer_assertions import FooterAssertions
+from test_data.js_alerts_data import JSAlertsData
+
+class TestJavaScriptAlerts(BaseTest):
+
+    @pytest.fixture(autouse=True)
+    def setup_java_script_alerts(self, setup_test):
+        self.js_alerts_page = self.home_page.open_js_alerts_page()
+        self.footer_assertion = FooterAssertions()
+
+    def test_TC47_Verify_initial_JS_Alerts_page_content(self):
+        assert self.driver.current_url == f"{self.base_url}{JSAlertsData.URL}", "the URL is wrong"
+        assert self.js_alerts_page.get_document_ready_state() == "complete", "The state of the page is not complete"
+        assert self.js_alerts_page.is_correct_header_displayed(JSAlertsData.HEADER) == True, "The page header is not displayed correctly"
+        assert self.js_alerts_page.is_header_link_correct(JSAlertsData.HEADER_BEFOR_PART, f"{self.base_url}/") == True, "The header link is not correct"
+        assert self.js_alerts_page.is_header_text_correct(JSAlertsData.HEADER_AFTER_PART) == True, "The header text is not correct"
+        assert self.js_alerts_page.is_correct_h3_heading_displayed(JSAlertsData.H3_HEADING) == True, "The h3 heading is not correct or not displayed"
+        assert self.js_alerts_page.is_correcte_paragraph_displayed(JSAlertsData.PARAGRAPH) == True, "The paragraph is not correct or not displayed"
+        assert self.js_alerts_page.get_buttons_amount() == JSAlertsData.BUTTONS_AMOUNT, "The buttons amount is wrong"
+        assert self.js_alerts_page.is_correct_alert_btn_displayed(JSAlertsData.ALERT_BTN_TITLE) == True, "The alert button is not correct or not displayed"
+        assert self.js_alerts_page.is_correct_confirm_btn_displayed(JSAlertsData.CONFIRM_BTN_TITLE) == True, "The confirm button is not correct or not displayed"
+        assert self.js_alerts_page.is_correct_prompt_btn_displayed(JSAlertsData.PROMPT_BTN_TITLE) == True, "The prompt button is not correct or not displayed"
+        assert self.js_alerts_page.is_correct_h4_heading_displayed(JSAlertsData.H4_HEADING) == True, "The h4 heading is not correct or not displayed"
+        self.footer_assertion.generalFooterAssertions(self.js_alerts_page.get_footer())
+
+    def test_TC48_Verify_JS_Alert(self):
+        self.js_alerts_page.open_js_alert()
+        self.js_alerts_page.wait_popup_opened()
+        alert = self.driver.switch_to.alert
+        assert alert.text == JSAlertsData.ALERT_POPUP_TXT, "The alert pop-up text is wrong"
+        alert.accept()
+        assert self.js_alerts_page.get_result_message() == JSAlertsData.ALERT_RESULT_MSG, "The alert result text is wrong"
+
+    def test_TC49_Verify_JS_Confirm(self):
+        self.js_alerts_page.open_js_confirm()
+        self.js_alerts_page.wait_popup_opened()
+        confirm = self.driver.switch_to.alert
+        assert confirm.text == JSAlertsData.CONFIRM_POPUP_TXT, "The confirm pop-up text is wrong"
+        confirm.accept()
+        assert self.js_alerts_page.get_result_message() == JSAlertsData.CONFIRM_OK_RESULT_MSG, "The confirm positive result text is wrong"
+        self.js_alerts_page.open_js_confirm()
+        self.js_alerts_page.wait_popup_opened()
+        assert confirm.text == JSAlertsData.CONFIRM_POPUP_TXT, "The confirm pop-up text is wrong"
+        confirm.dismiss()
+        assert self.js_alerts_page.get_result_message() == JSAlertsData.CONFIRM_CENCEL_RESULT_MSG, "The confirm negative result text is wrong"
+
+    def test_TC50_Verify_JS_Prompt(self):
+        self.js_alerts_page.open_js_prompt()
+        self.js_alerts_page.wait_popup_opened()
+        prompt = self.driver.switch_to.alert
+        assert prompt.text == JSAlertsData.PROMPT_POPUP_TXT, "The prompt pop-up text is wrong"
+        prompt.send_keys("Hello")
+        prompt.accept()
+        assert self.js_alerts_page.get_result_message() == "You entered: Hello", "The prompt result text is wrong"
+    
+
+    @pytest.mark.parametrize(
+        "input_value",
+        JSAlertsData.PROMPT_INPUT_VALUES
+    )
+    def test_TC53_Verify_JS_Prompt_input_field_with_different_input_values(self, input_value):
+        self.js_alerts_page.open_js_prompt()
+        self.js_alerts_page.wait_popup_opened()
+        prompt = self.driver.switch_to.alert
+        assert prompt.text == JSAlertsData.PROMPT_POPUP_TXT, "The prompt pop-up text is wrong"
+        prompt.send_keys(input_value)
+        prompt.accept()
+        expected_result = f"You entered: {input_value}"
+        assert self.js_alerts_page.get_result_message() == expected_result, f"Incorrect result for input: {repr(input_value)}"
+
+
+
+
