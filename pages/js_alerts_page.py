@@ -2,6 +2,7 @@ from pages.base_page import BasePage
 from selenium.webdriver.common.by import By
 from pages.components.footer_component import FooterComponent
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.keys import Keys
 
 class JavaScriptAlertsPage(BasePage):
     def __init__(self, driver, timeout=10):
@@ -91,4 +92,5 @@ class JavaScriptAlertsPage(BasePage):
     def open_js_prompt(self):
               self.click(self.locators["prompt_btn"])
 
-    
+    def press_escape_for_alert_popup(self, element):
+          return self.press_key_on_element(element, Keys.ESCAPE)

@@ -11,6 +11,7 @@ class JSAlertsData:
     CONFIRM_BTN_TITLE = "Click for JS Confirm"
     PROMPT_BTN_TITLE = "Click for JS Prompt"
     H4_HEADING = "Result:"
+    INITIAL_EMPTY_RESULT_MSG = ""
     ALERT_POPUP_TXT = "I am a JS Alert"
     CONFIRM_POPUP_TXT = "I am a JS Confirm"
     PROMPT_POPUP_TXT = "I am a JS prompt"

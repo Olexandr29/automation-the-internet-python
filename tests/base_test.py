@@ -24,5 +24,5 @@ class BaseTest:
         self.home_page = HomePage(self.driver)
         self.driver.get(self.base_url)
 
-        yield
-        self.driver.quit()
+        # yield
+        # self.driver.quit()

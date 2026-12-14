@@ -3,6 +3,7 @@ from pages.js_alerts_page import JavaScriptAlertsPage
 from pages.components.footer_component import FooterComponent
 from tests.assertions.footer_assertions import FooterAssertions
 from test_data.js_alerts_data import JSAlertsData
+from selenium.webdriver.common.keys import Keys
 
 class TestJavaScriptAlerts(BaseTest):
 
@@ -56,6 +57,20 @@ class TestJavaScriptAlerts(BaseTest):
         prompt.accept()
         assert self.js_alerts_page.get_result_message() == "You entered: Hello", "The prompt result text is wrong"
     
+
+    def test_TC51_Verify_initial_page_content_after_refresh(self):
+        self.js_alerts_page.open_js_alert()
+        self.js_alerts_page.wait_popup_opened()
+        alert = self.driver.switch_to.alert
+        assert alert.text == JSAlertsData.ALERT_POPUP_TXT, "The alert pop-up text is wrong"
+        # alert.send_keys(Keys.ESCAPE)
+        alert.accept()
+        assert self.js_alerts_page.get_result_message() == JSAlertsData.ALERT_RESULT_MSG, "The alert result text is wrong"
+        self.driver.refresh()
+        assert self.js_alerts_page.get_result_message() == "",  "The alert reuslt text should dissapear, and be empty"
+
+
+        
 
     @pytest.mark.parametrize(
         "input_value",
