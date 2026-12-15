@@ -62,15 +62,38 @@ class TestJavaScriptAlerts(BaseTest):
         self.js_alerts_page.open_js_alert()
         self.js_alerts_page.wait_popup_opened()
         alert = self.driver.switch_to.alert
-        assert alert.text == JSAlertsData.ALERT_POPUP_TXT, "The alert pop-up text is wrong"
-        # alert.send_keys(Keys.ESCAPE)
-        alert.accept()
+        assert alert.text == JSAlertsData.ALERT_POPUP_TXT, f"The alert pop-up text is wrong and now it's = {alert.text}"
+        
+        alert.dismiss()
         assert self.js_alerts_page.get_result_message() == JSAlertsData.ALERT_RESULT_MSG, "The alert result text is wrong"
+        
         self.driver.refresh()
         assert self.js_alerts_page.get_result_message() == "",  "The alert reuslt text should dissapear, and be empty"
 
+        self.js_alerts_page.open_js_confirm()
+        self.js_alerts_page.wait_popup_opened()
+        confirm = self.driver.switch_to.alert
+        assert confirm.text == JSAlertsData.CONFIRM_POPUP_TXT, f"The prompt pop-up text is wrong and now it's = {confirm.text}"
 
+        confirm.accept()
+        assert self.js_alerts_page.get_result_message() == JSAlertsData.CONFIRM_OK_RESULT_MSG, "The confirm result text is wrong"
+        self.driver.refresh()
+        assert self.js_alerts_page.get_result_message() == "",  "The alert reuslt text should dissapear, and be empty"
+
+        self.js_alerts_page.open_js_prompt()
+        self.js_alerts_page.wait_popup_opened()
+        prompt = self.driver.switch_to.alert
+        assert prompt.text == JSAlertsData.PROMPT_POPUP_TXT, "The prompt pop-up text is wrong"
+
+        prompt.send_keys(JSAlertsData.PROMPT_INPUT_VALUES[4])
+        prompt.accept()
+        expected_result = f"You entered: {JSAlertsData.PROMPT_INPUT_VALUES[4]}"
+        assert self.js_alerts_page.get_result_message() == expected_result, f"Incorrect result for input: {JSAlertsData.PROMPT_INPUT_VALUES[4]}"
+
+        self.driver.refresh()
+        assert self.js_alerts_page.get_result_message() == "",  "The alert reuslt text should dissapear, and be empty"
         
+
 
     @pytest.mark.parametrize(
         "input_value",
