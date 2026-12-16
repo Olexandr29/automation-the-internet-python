@@ -19,6 +19,7 @@ class JSAlertsData:
     CONFIRM_OK_RESULT_MSG = "You clicked: Ok"
     CONFIRM_CENCEL_RESULT_MSG = "You clicked: Cancel"
     START_PART_OF_PROMPT_RESULT_MSG = "You entered:"
+    PROMPT_CENCEL_RESULT_MSG = "You entered: null"
 
     PROMPT_INPUT_VALUES = [
         "",

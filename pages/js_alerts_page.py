@@ -98,4 +98,45 @@ class JavaScriptAlertsPage(BasePage):
     def press_escape_for_alert_popup(self, element):
           return self.press_key_on_element(element, Keys.ESCAPE)
 
-      
+    def focus_alert_btn(self):
+          alert_btn_element = self.find(self.locators["alert_btn"])
+          return self.focus_element(alert_btn_element)
+
+    def is_alert_btn_focused(self):
+            alert_btn_element = self.find(self.locators["alert_btn"])
+            return self.is_element_focused(alert_btn_element)
+
+    def press_enter_to_click_alert_btn(self):
+            alert_btn_element = self.find(self.locators["alert_btn"])
+            return self.press_key_on_element(alert_btn_element, Keys.ENTER)
+
+    def focus_confirm_btn(self):
+          confirm_btn_element = self.find(self.locators["confirm_btn"])
+          return self.focus_element(confirm_btn_element)
+
+    def is_confirm_btn_focused(self):
+            confirm_btn_element = self.find(self.locators["confirm_btn"])
+            return self.is_element_focused(confirm_btn_element)
+
+    def press_space_to_click_confirm_btn(self):
+            confirm_btn_element = self.find(self.locators["confirm_btn"])
+            return self.press_key_on_element(confirm_btn_element, Keys.SPACE)
+
+    def focus_prompt_btn(self):
+          prompt_btn_element = self.find(self.locators["prompt_btn"])
+          return self.focus_element(prompt_btn_element)
+
+    def is_prompt_btn_focused(self):
+            prompt_btn_element = self.find(self.locators["prompt_btn"])
+            return self.is_element_focused(prompt_btn_element)
+
+    def press_enter_to_click_prompt_btn(self):
+            prompt_btn_element = self.find(self.locators["prompt_btn"])
+            return self.press_key_on_element(prompt_btn_element, Keys.ENTER)
+
+
+
+          
+
+
+          
