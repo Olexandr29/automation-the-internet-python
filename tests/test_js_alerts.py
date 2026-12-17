@@ -4,7 +4,10 @@ from pages.components.footer_component import FooterComponent
 from tests.assertions.footer_assertions import FooterAssertions
 from test_data.js_alerts_data import JSAlertsData
 from selenium.webdriver.common.keys import Keys
+import allure
 
+@allure.feature("JavaScript Alerts")
+@pytest.mark.regression
 class TestJavaScriptAlerts(BaseTest):
 
     @pytest.fixture(autouse=True)
@@ -12,6 +15,7 @@ class TestJavaScriptAlerts(BaseTest):
         self.js_alerts_page = self.home_page.open_js_alerts_page()
         self.footer_assertion = FooterAssertions()
 
+    @pytest.mark.smoke
     def test_TC47_Verify_initial_JS_Alerts_page_content(self):
         assert self.driver.current_url == f"{self.base_url}{JSAlertsData.URL}", "the URL is wrong"
         assert self.js_alerts_page.get_document_ready_state() == "complete", "The state of the page is not complete"
@@ -27,6 +31,7 @@ class TestJavaScriptAlerts(BaseTest):
         assert self.js_alerts_page.is_correct_h4_heading_displayed(JSAlertsData.H4_HEADING) == True, "The h4 heading is not correct or not displayed"
         self.footer_assertion.generalFooterAssertions(self.js_alerts_page.get_footer())
 
+    @pytest.mark.smoke
     def test_TC48_Verify_JS_Alert(self):
         self.js_alerts_page.open_js_alert()
         self.js_alerts_page.wait_popup_opened()
@@ -35,6 +40,7 @@ class TestJavaScriptAlerts(BaseTest):
         alert.accept()
         assert self.js_alerts_page.get_result_message() == JSAlertsData.ALERT_RESULT_MSG, "The alert result text is wrong"
 
+    @pytest.mark.smoke
     def test_TC49_Verify_JS_Confirm(self):
         self.js_alerts_page.open_js_confirm()
         self.js_alerts_page.wait_popup_opened()
@@ -48,6 +54,7 @@ class TestJavaScriptAlerts(BaseTest):
         confirm.dismiss()
         assert self.js_alerts_page.get_result_message() == JSAlertsData.CONFIRM_CENCEL_RESULT_MSG, "The confirm negative result text is wrong"
 
+    @pytest.mark.smoke
     def test_TC50_Verify_JS_Prompt(self):
         self.js_alerts_page.open_js_prompt()
         self.js_alerts_page.wait_popup_opened()
@@ -129,7 +136,7 @@ class TestJavaScriptAlerts(BaseTest):
         assert self.js_alerts_page.get_result_message() == JSAlertsData.PROMPT_CENCEL_RESULT_MSG, "The Prompt result message is wrong"
 
 
-
+    @pytest.mark.smoke
     @pytest.mark.parametrize(
         "input_value",
         JSAlertsData.PROMPT_INPUT_VALUES

@@ -31,8 +31,9 @@ class JSAlertsData:
         "Hello World",
         "Привіт, всім!",
         "Test123! Привіт",
+        "a",
         "A" * 1000,
-        "' OR '1'='1",
+        "<script>alert('xss')</script>",
     ]
 
 
