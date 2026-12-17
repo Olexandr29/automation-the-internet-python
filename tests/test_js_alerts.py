@@ -60,9 +60,9 @@ class TestJavaScriptAlerts(BaseTest):
         self.js_alerts_page.wait_popup_opened()
         prompt = self.driver.switch_to.alert
         assert prompt.text == JSAlertsData.PROMPT_POPUP_TXT, "The prompt pop-up text is wrong"
-        prompt.send_keys("Hello")
+        prompt.send_keys(JSAlertsData.PROMPT_INPUT_VALUES[6])
         prompt.accept()
-        assert self.js_alerts_page.get_result_message() == "You entered: Hello", "The prompt result text is wrong"
+        assert self.js_alerts_page.get_result_message() == f"{JSAlertsData.START_PART_OF_PROMPT_RESULT_MSG} {JSAlertsData.PROMPT_INPUT_VALUES[6]}", "The prompt result text is wrong"
     
 
     def test_TC51_Verify_initial_page_content_after_refresh(self):
@@ -75,7 +75,7 @@ class TestJavaScriptAlerts(BaseTest):
         assert self.js_alerts_page.get_result_message() == JSAlertsData.ALERT_RESULT_MSG, "The alert result text is wrong"
         
         self.driver.refresh()
-        assert self.js_alerts_page.get_result_message() == "",  "The alert reuslt text should dissapear, and be empty"
+        assert self.js_alerts_page.get_result_message() == JSAlertsData.INITIAL_EMPTY_RESULT_MSG,  "The alert reuslt text should dissapear, and be empty"
 
         self.js_alerts_page.open_js_confirm()
         self.js_alerts_page.wait_popup_opened()
@@ -85,7 +85,7 @@ class TestJavaScriptAlerts(BaseTest):
         confirm.accept()
         assert self.js_alerts_page.get_result_message() == JSAlertsData.CONFIRM_OK_RESULT_MSG, "The confirm result text is wrong"
         self.driver.refresh()
-        assert self.js_alerts_page.get_result_message() == "",  "The alert reuslt text should dissapear, and be empty"
+        assert self.js_alerts_page.get_result_message() == JSAlertsData.INITIAL_EMPTY_RESULT_MSG,  "The alert reuslt text should dissapear, and be empty"
 
         self.js_alerts_page.open_js_prompt()
         self.js_alerts_page.wait_popup_opened()
@@ -94,11 +94,11 @@ class TestJavaScriptAlerts(BaseTest):
 
         prompt.send_keys(JSAlertsData.PROMPT_INPUT_VALUES[4])
         prompt.accept()
-        expected_result = f"You entered: {JSAlertsData.PROMPT_INPUT_VALUES[4]}"
+        expected_result = f"{JSAlertsData.START_PART_OF_PROMPT_RESULT_MSG} {JSAlertsData.PROMPT_INPUT_VALUES[4]}"
         assert self.js_alerts_page.get_result_message() == expected_result, f"Incorrect result for input: {JSAlertsData.PROMPT_INPUT_VALUES[4]}"
 
         self.driver.refresh()
-        assert self.js_alerts_page.get_result_message() == "",  "The alert reuslt text should dissapear, and be empty"
+        assert self.js_alerts_page.get_result_message() == JSAlertsData.INITIAL_EMPTY_RESULT_MSG,  "The alert reuslt text should dissapear, and be empty"
         
     def test_TC52_Verify_the_possibillity_using_keyboard(self):
         self.js_alerts_page.focus_alert_btn()
@@ -148,7 +148,7 @@ class TestJavaScriptAlerts(BaseTest):
         assert prompt.text == JSAlertsData.PROMPT_POPUP_TXT, "The prompt pop-up text is wrong"
         prompt.send_keys(input_value)
         prompt.accept()
-        expected_result = f"You entered: {input_value}"
+        expected_result = f"{JSAlertsData.START_PART_OF_PROMPT_RESULT_MSG} {input_value}"
         assert self.js_alerts_page.get_result_message() == expected_result, f"Incorrect result for input: {repr(input_value)}"
 
 
