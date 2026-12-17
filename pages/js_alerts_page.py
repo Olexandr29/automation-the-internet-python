@@ -3,6 +3,7 @@ from selenium.webdriver.common.by import By
 from pages.components.footer_component import FooterComponent
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
+from utils.reporter import Reporter
 
 class JavaScriptAlertsPage(BasePage):
     def __init__(self, driver, timeout=10):
@@ -78,7 +79,8 @@ class JavaScriptAlertsPage(BasePage):
           return self.is_correct_element_displayed(self.locators["h4_heading"], expected_headig)
 
     def open_js_alert(self):
-          self.click(self.locators["alert_btn"])
+      with Reporter.step("Click on the Alert button"):
+          return self.click(self.locators["alert_btn"])
 
     def wait_popup_opened(self):
          self.wait.until(EC.alert_is_present())
@@ -90,17 +92,19 @@ class JavaScriptAlertsPage(BasePage):
           return self.get_text_content(self.locators["result"])
 
     def open_js_confirm(self):
-          self.click(self.locators["confirm_btn"])
+          with Reporter.step("Click on the Confirm button"):
+                return self.click(self.locators["confirm_btn"])
 
     def open_js_prompt(self):
-              self.click(self.locators["prompt_btn"])
+          with Reporter.step("Click on the Prompt button"):
+              return self.click(self.locators["prompt_btn"])
 
     def press_escape_for_alert_popup(self, element):
           return self.press_key_on_element(element, Keys.ESCAPE)
 
     def focus_alert_btn(self):
           alert_btn_element = self.find(self.locators["alert_btn"])
-          return self.focus_element(alert_btn_element)
+          return self.focus_element(alert_btn_element, "Alert button")
 
     def is_alert_btn_focused(self):
             alert_btn_element = self.find(self.locators["alert_btn"])
@@ -108,11 +112,11 @@ class JavaScriptAlertsPage(BasePage):
 
     def press_enter_to_click_alert_btn(self):
             alert_btn_element = self.find(self.locators["alert_btn"])
-            return self.press_key_on_element(alert_btn_element, Keys.ENTER)
+            return self.press_key_on_element(alert_btn_element, Keys.ENTER, "on Alert button")
 
     def focus_confirm_btn(self):
           confirm_btn_element = self.find(self.locators["confirm_btn"])
-          return self.focus_element(confirm_btn_element)
+          return self.focus_element(confirm_btn_element, "Confirm button")
 
     def is_confirm_btn_focused(self):
             confirm_btn_element = self.find(self.locators["confirm_btn"])
@@ -120,11 +124,11 @@ class JavaScriptAlertsPage(BasePage):
 
     def press_space_to_click_confirm_btn(self):
             confirm_btn_element = self.find(self.locators["confirm_btn"])
-            return self.press_key_on_element(confirm_btn_element, Keys.SPACE)
+            return self.press_key_on_element(confirm_btn_element, Keys.SPACE, "on Confirm button")
 
     def focus_prompt_btn(self):
           prompt_btn_element = self.find(self.locators["prompt_btn"])
-          return self.focus_element(prompt_btn_element)
+          return self.focus_element(prompt_btn_element, "Prompt button")
 
     def is_prompt_btn_focused(self):
             prompt_btn_element = self.find(self.locators["prompt_btn"])
@@ -132,7 +136,7 @@ class JavaScriptAlertsPage(BasePage):
 
     def press_enter_to_click_prompt_btn(self):
             prompt_btn_element = self.find(self.locators["prompt_btn"])
-            return self.press_key_on_element(prompt_btn_element, Keys.ENTER)
+            return self.press_key_on_element(prompt_btn_element, Keys.ENTER, "on Prompt button")
 
 
 

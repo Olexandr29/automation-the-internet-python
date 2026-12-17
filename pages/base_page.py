@@ -63,13 +63,13 @@ class BasePage:
             element = self.find(locator);
             element.send_keys(specific_key)
 
-    def press_key_on_element(self, element, specific_key):
+    def press_key_on_element(self, element, specific_key, title_for_Allure):
             key_name = self.get_key_name(specific_key)
-            with Reporter.step(f'Press {key_name} key'):
+            with Reporter.step(f'Press {key_name} key {title_for_Allure}'):
                 element.send_keys(specific_key)        
 
-    def focus_element(self, element):
-        with Reporter.step('Focus webelement'):
+    def focus_element(self, element, title_for_Allure):
+        with Reporter.step(f'Focus webelement {title_for_Allure}'):
             actions = ActionChains(self.driver)   
             for _ in range(10):
                 active_element = self.driver.switch_to.active_element
