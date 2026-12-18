@@ -71,11 +71,11 @@ class TestJavaScriptAlerts(BaseTest):
         self.js_alerts_page.wait_popup_opened()
         prompt = self.driver.switch_to.alert
         assert prompt.text == JSAlertsData.PROMPT_POPUP_TXT, "The prompt pop-up text is wrong"
-        with Reporter.step(f"Enter the value '{JSAlertsData.PROMPT_INPUT_VALUES[6]}' to the input field"):
-            prompt.send_keys(JSAlertsData.PROMPT_INPUT_VALUES[6])
+        with Reporter.step(f"Enter the value '{JSAlertsData.INPUT_TEXT_MIXED_CASE}' to the input field"):
+            prompt.send_keys(JSAlertsData.INPUT_TEXT_MIXED_CASE)
         with Reporter.step("Click on Ok button"):
             prompt.accept()
-        assert self.js_alerts_page.get_result_message() == f"{JSAlertsData.START_PART_OF_PROMPT_RESULT_MSG} {JSAlertsData.PROMPT_INPUT_VALUES[6]}", "The prompt result text is wrong"
+        assert self.js_alerts_page.get_result_message() == f"{JSAlertsData.START_PART_OF_PROMPT_RESULT_MSG} {JSAlertsData.INPUT_TEXT_MIXED_CASE}", "The prompt result text is wrong"
 
         self.js_alerts_page.open_js_prompt()
         self.js_alerts_page.wait_popup_opened()
@@ -111,12 +111,12 @@ class TestJavaScriptAlerts(BaseTest):
         self.js_alerts_page.wait_popup_opened()
         prompt = self.driver.switch_to.alert
         assert prompt.text == JSAlertsData.PROMPT_POPUP_TXT, "The prompt pop-up text is wrong"
-        with Reporter.step(f"Enter the value '{JSAlertsData.PROMPT_INPUT_VALUES[4]}' to the input field"):
-            prompt.send_keys(JSAlertsData.PROMPT_INPUT_VALUES[4])
+        with Reporter.step(f"Enter the value '{JSAlertsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS}' to the input field"):
+            prompt.send_keys(JSAlertsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS)
         with Reporter.step("Click on Ok button"):
             prompt.accept()
-        expected_result = f"{JSAlertsData.START_PART_OF_PROMPT_RESULT_MSG} {JSAlertsData.PROMPT_INPUT_VALUES[4]}"
-        assert self.js_alerts_page.get_result_message() == expected_result, f"Incorrect result for input: {JSAlertsData.PROMPT_INPUT_VALUES[4]}"
+        expected_result = f"{JSAlertsData.START_PART_OF_PROMPT_RESULT_MSG} {JSAlertsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS}"
+        assert self.js_alerts_page.get_result_message() == expected_result, f"Incorrect result for input: {JSAlertsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS}"
         with Reporter.step("Click the browser Refresh button"):
             self.driver.refresh()
         assert self.js_alerts_page.get_result_message() == JSAlertsData.INITIAL_EMPTY_RESULT_MSG,  "The alert reuslt text should dissapear, and be empty"
@@ -157,12 +157,13 @@ class TestJavaScriptAlerts(BaseTest):
         assert self.js_alerts_page.get_result_message() == JSAlertsData.PROMPT_CENCEL_RESULT_MSG, "The Prompt result message is wrong"
 
 
+    @allure.title("{param_id}")
     @pytest.mark.smoke
     @pytest.mark.parametrize(
-        "input_value",
+        "input_value", 
         JSAlertsData.PROMPT_INPUT_VALUES
     )
-    def test_TC53_Verify_JS_Prompt_input_field_with_different_input_values(self, input_value):
+    def test_53_64_Verify_JS_Prompt_input_field_(self, input_value):
         self.js_alerts_page.open_js_prompt()
         self.js_alerts_page.wait_popup_opened()
         prompt = self.driver.switch_to.alert
