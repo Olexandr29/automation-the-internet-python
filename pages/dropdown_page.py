@@ -42,10 +42,9 @@ class DropdownPage(BasePage):
     def press_escape(self):
             return self.press_key(self.locators["dropdownLocator"], Keys.ESCAPE)
 
-    @Reporter.step("Focus the dropdown")
     def focus_dropdown(self):
         dropdown = self.find(self.locators["dropdownLocator"])
-        return self.focus_element(dropdown)
+        return self.focus_element(dropdown, "Dropdown")
     
     def is_dropdown_focused(self):
         dropdown = self.find(self.locators["dropdownLocator"])

@@ -85,9 +85,6 @@ class JavaScriptAlertsPage(BasePage):
     def wait_popup_opened(self):
          self.wait.until(EC.alert_is_present())
 
-    def wait_popup_closed(self):
-          self.wait.until(EC.alert_is_not_present())
-
     def get_result_message(self):
           return self.get_text_content(self.locators["result"])
 
@@ -98,9 +95,6 @@ class JavaScriptAlertsPage(BasePage):
     def open_js_prompt(self):
           with Reporter.step("Click on the Prompt button"):
               return self.click(self.locators["prompt_btn"])
-
-    def press_escape_for_alert_popup(self, element):
-          return self.press_key_on_element(element, Keys.ESCAPE)
 
     def focus_alert_btn(self):
           alert_btn_element = self.find(self.locators["alert_btn"])

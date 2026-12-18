@@ -168,7 +168,7 @@ class DynamicControlsPage(BasePage):
 
     def focus_checkbox(self):
         target_webelement = self.find(self.locators["check_box"])
-        return self.focus_element(target_webelement)
+        return self.focus_element(target_webelement, "Checkbox")
 
     def is_checkbox_focused(self):
         target_webelement = self.find(self.locators["check_box"])
@@ -176,11 +176,11 @@ class DynamicControlsPage(BasePage):
 
     def press_space(self):
         webelement = self.find(self.locators["check_box"])
-        return self.press_key_on_element(webelement, Keys.SPACE)
+        return self.press_key_on_element(webelement, Keys.SPACE, "on Checkbox")
 
     def focus_remove_btn(self):
         target_webelement = self.find(self.locators["remove_btn"])
-        return self.focus_element(target_webelement)
+        return self.focus_element(target_webelement, "Remove button")
 
     def is_remove_btn_focused(self):
         target_webelement = self.find(self.locators["remove_btn"])
@@ -188,11 +188,11 @@ class DynamicControlsPage(BasePage):
 
     def press_enter(self):
         target_webelement = self.find(self.locators["remove_btn"])
-        return self.press_key_on_element(target_webelement, Keys.ENTER)
+        return self.press_key_on_element(target_webelement, Keys.ENTER, "on Remove button")
 
     def focus_add_btn(self):
         target_webelement = self.find(self.locators["add_btn"])
-        return self.focus_element(target_webelement)
+        return self.focus_element(target_webelement, "Add button")
     
     def is_add_btn_focused(self):
         target_webelement = self.find(self.locators["add_btn"])
@@ -200,11 +200,11 @@ class DynamicControlsPage(BasePage):
     
     def press_enter_on_add_btn(self):
         target_webelement = self.find(self.locators["add_btn"])
-        return self.press_key_on_element(target_webelement, Keys.ENTER)
+        return self.press_key_on_element(target_webelement, Keys.ENTER, "on Add button")
 
     def focus_enable_btn(self):
         target_webelement = self.find(self.locators["enable_btn"])
-        return self.focus_element(target_webelement)
+        return self.focus_element(target_webelement, "Enable button")
         
     def is_enable_btn_focused(self):
         target_webelement = self.find(self.locators["enable_btn"])
@@ -212,11 +212,11 @@ class DynamicControlsPage(BasePage):
         
     def press_enter_on_enable_btn(self):
         target_webelement = self.find(self.locators["enable_btn"])
-        return self.press_key_on_element(target_webelement, Keys.ENTER)
+        return self.press_key_on_element(target_webelement, Keys.ENTER, "on Enable button")
 
     def focus_input_field(self):
         target_webelement = self.find(self.locators["input"])
-        return self.focus_element(target_webelement)
+        return self.focus_element(target_webelement, "Input field")
             
     def is_input_field_focused(self):
         target_webelement = self.find(self.locators["input"])
@@ -224,7 +224,7 @@ class DynamicControlsPage(BasePage):
 
     def focus_disable_btn(self):
         target_webelement = self.find(self.locators["disable_btn"])
-        return self.focus_element(target_webelement)
+        return self.focus_element(target_webelement, "Disable button")
             
     def is_disable_btn_focused(self):
         target_webelement = self.find(self.locators["disable_btn"])
@@ -232,7 +232,7 @@ class DynamicControlsPage(BasePage):
             
     def press_enter_on_disable_btn(self):
         target_webelement = self.find(self.locators["disable_btn"])
-        return self.press_key_on_element(target_webelement, Keys.ENTER)
+        return self.press_key_on_element(target_webelement, Keys.ENTER, "on Disable button")
     
 
 
