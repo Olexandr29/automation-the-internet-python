@@ -124,35 +124,26 @@ class TestJavaScriptAlerts(BaseTest):
     def test_TC52_Verify_the_possibillity_using_keyboard(self):
         self.js_alerts_page.focus_alert_btn()
         assert self.js_alerts_page.is_alert_btn_focused() == True, "The alert button should be focused"
-
         self.js_alerts_page.press_enter_to_click_alert_btn()
         self.js_alerts_page.wait_popup_opened()
-
         alert = self.driver.switch_to.alert
         assert alert.text == JSAlertsData.ALERT_POPUP_TXT, "The alert text is wrong"
-
         alert.accept()
         assert self.js_alerts_page.get_result_message() == JSAlertsData.ALERT_RESULT_MSG, "The alert result message is wrong"
-
         self.js_alerts_page.focus_confirm_btn()
         assert self.js_alerts_page.is_confirm_btn_focused() == True, "The Confirm button should be focused"
-
         self.js_alerts_page.press_space_to_click_confirm_btn()
         self.js_alerts_page.wait_popup_opened()
         confirm = self.driver.switch_to.alert
         assert confirm.text == JSAlertsData.CONFIRM_POPUP_TXT, "The Confirm text is wrong"
-
         confirm.accept()
         assert self.js_alerts_page.get_result_message() == JSAlertsData.CONFIRM_OK_RESULT_MSG, "The confirm result message is wrong"
-
         self.js_alerts_page.focus_prompt_btn()
         assert self.js_alerts_page.is_prompt_btn_focused() == True, "The Confirm button should be focused"
-
         self.js_alerts_page.press_enter_to_click_prompt_btn()
         self.js_alerts_page.wait_popup_opened()
         prompt = self.driver.switch_to.alert
         assert prompt.text == JSAlertsData.PROMPT_POPUP_TXT, "The Prompt text is wrong"
-
         prompt.dismiss()
         assert self.js_alerts_page.get_result_message() == JSAlertsData.PROMPT_CENCEL_RESULT_MSG, "The Prompt result message is wrong"
 

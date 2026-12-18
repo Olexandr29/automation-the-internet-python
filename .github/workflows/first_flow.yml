@@ -38,12 +38,19 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install Python
+        id: setup-python
         uses: actions/setup-python@v5
         with:
             python-version: "3.12"
+            cache: "pip"
+            cache-dependency-path: requirements.txt
+
+      - name: Check pip cache status
+        run: |
+          echo "Pip cache hit: ${{ steps.setup-python.outputs.cache-hit }}"
 
       - name: Install Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: "temurin"
           java-version: "17"
@@ -58,6 +65,11 @@ jobs:
       - name: Install dependencies
         run: |
             pip install -r requirements.txt
+      
+      - name: Verify pip cache
+        run: |
+          pip cache info
+          pip cache list
       
       - name: Restore Allure history
         uses: actions/cache/restore@v4
