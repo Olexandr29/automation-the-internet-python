@@ -61,6 +61,11 @@ jobs:
         run: |
             pip install -r requirements.txt
       
+      - name: Verify pip cache
+        run: |
+          pip cache info
+          pip cache list
+      
       - name: Restore Allure history
         uses: actions/cache/restore@v4
         with:
