@@ -24,9 +24,8 @@ class CheckboxPage(BasePage):
         return checkbox.click()
 
     def focus_checkbox(self, checkbox_number):  
-        with Reporter.step(f"Focus the checkbox {checkbox_number}"):
-            checkbox = self.find_element_by_number(self.locators["checkboxes"], checkbox_number)
-        return self.focus_element(checkbox)
+        checkbox = self.find_element_by_number(self.locators["checkboxes"], checkbox_number)
+        return self.focus_element(checkbox, f"Checkbox {checkbox_number}")
     
     def is_checkbox_focused(self, checkbox_number):
         checkbox = self.find_element_by_number(self.locators["checkboxes"], checkbox_number)
@@ -34,7 +33,7 @@ class CheckboxPage(BasePage):
 
     def press_space(self, checkbox_number):
         checkbox = self.find_element_by_number(self.locators["checkboxes"], checkbox_number)
-        return self.press_key_on_element(checkbox, Keys.SPACE)
+        return self.press_key_on_element(checkbox, Keys.SPACE, f"on Checkbox {checkbox_number}")
 
         
        

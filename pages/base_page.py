@@ -43,6 +43,10 @@ class BasePage:
         element = self.find(locator)
         return element.text
 
+    def get_text_content(self, locator):
+        element = self.find(locator)
+        return element.get_property("textContent")
+
     def get_attributte_value(self, locator):
             webelement = self.find(locator)
             return webelement.get_attribute("value")
@@ -59,13 +63,13 @@ class BasePage:
             element = self.find(locator);
             element.send_keys(specific_key)
 
-    def press_key_on_element(self, element, specific_key):
+    def press_key_on_element(self, element, specific_key, title_for_Allure):
             key_name = self.get_key_name(specific_key)
-            with Reporter.step(f'Press {key_name} key'):
+            with Reporter.step(f'Press {key_name} key {title_for_Allure}'):
                 element.send_keys(specific_key)        
 
-    def focus_element(self, element):
-        with Reporter.step('Focus webelement'):
+    def focus_element(self, element, title_for_Allure):
+        with Reporter.step(f'Focus webelement {title_for_Allure}'):
             actions = ActionChains(self.driver)   
             for _ in range(10):
                 active_element = self.driver.switch_to.active_element
@@ -90,4 +94,23 @@ class BasePage:
 
     def is_correct_element_displayed(self, locator, expectedResult):
             return self.is_visible(locator) and self.get_text(locator) == expectedResult;
+
+    def get_document_ready_state(self):
+            ready_state = self.driver.execute_script("return document.readyState")
+            return ready_state
+
+    def get_pseudo_element_content(self, locator, pseudo_element):
+            element = self.find(locator)
+            content = self.driver.execute_script(
+                """
+                return window.getComputedStyle(
+                arguments[0], arguments[1]
+                ).content;
+                """,
+                element,
+                pseudo_element
+            )
+
+            return content.strip('"') if content else content
+
     

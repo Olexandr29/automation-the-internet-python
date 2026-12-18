@@ -10,7 +10,8 @@ class HomePage(BasePage):
             "dropdown_link" : (By.LINK_TEXT, "Dropdown"),
             "checkbox_link" : (By.LINK_TEXT, "Checkboxes"),
             "brocken_images_link" : (By.LINK_TEXT, "Broken Images"),
-            "dynamic_controls_link" : (By.LINK_TEXT, "Dynamic Controls")
+            "dynamic_controls_link" : (By.LINK_TEXT, "Dynamic Controls"),
+            "js_alerts_link" : (By.LINK_TEXT, "JavaScript Alerts")
         }
         
     def open_login_page(self):
@@ -40,4 +41,8 @@ class HomePage(BasePage):
         from pages.dynamic_controls_page import DynamicControlsPage
         self.click(self.locators["dynamic_controls_link"])
         return DynamicControlsPage(self.driver)
-    
+
+    def open_js_alerts_page(self):
+        from pages.js_alerts_page import JavaScriptAlertsPage
+        self.click(self.locators["js_alerts_link"])
+        return JavaScriptAlertsPage(self.driver)

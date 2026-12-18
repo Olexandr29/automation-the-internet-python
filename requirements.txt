@@ -2,4 +2,4 @@ selenium
 pytest
 pytest-check
 allure-pytest
-      
+pytest-base-url      
