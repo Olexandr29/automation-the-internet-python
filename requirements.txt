@@ -3,3 +3,4 @@ pytest
 pytest-check
 allure-pytest
 pytest-base-url      
+pytest-rerunfailures
