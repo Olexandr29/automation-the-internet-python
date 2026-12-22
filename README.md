@@ -36,19 +36,30 @@ automation-the-internet-python/
 └── README.md
 ```
 ## Run Tests
+<details><summary> <b> Pytest Configuration</b> </summary>
+The project execution settings are defined in the `pytest.ini` file.
+
+The following parameters are configured:
+
+- `reruns = 2` – automatically reruns failed tests up to 2 times.
+- `base_url` – defines the base URL of the application under test.
+- `markers` – registers available test markers (`smoke`, `regression`).
+
+These settings can be modified in `pytest.ini` to adjust test execution behavior.
+</details>
 
 <details><summary> <b> 1) Remotely </b> </summary>
 
 Tests run via GitHub Actions. [The workflow](https://github.com/Olexandr29/automation-the-internet-python/actions/workflows/first_flow.yml) is triggered automatically on:
 - push
-- pull requiest
-- a scedule basis(on the first day of eacg month)
+- pull request
+- a schedule basis(on the first day of each month)
 - and also can be triggered manually.
 
 Full details you can overview via Allure report that is implemented in the workflow.
 The Allure report deployed on home page and available by [link](https://olexandr29.github.io/automation-the-internet-python/#)
 
-Additionally, the raw results are aploaded as a GitHub Actions artifact and can be download from the corresponding workflow run.
+Additionally, the raw results are uploaded as a GitHub Actions artifact and can be downloaded from the corresponding workflow run.
 The report can be further generated locally via the following command:
 ```
 allure serve allure-results
@@ -66,7 +77,7 @@ pytest
 The project configuration includes automatic reruns for failed tests. Each failed test can be rerun up to 2 times.
 The result of the test run will contain the information just about testing session and without print messages.
 
-- For runnig all tests with info about testing session and print messages use the `-s` option. 
+- To run all tests with info about testing session and print messages use the `-s` option. 
 The command is next:
 ```py
 pytest -s
@@ -81,7 +92,7 @@ pytest --alluredir=allure-results
 allure generate allure-results -o allure-report --clean
 allure open allure-report
 ```
-- Run special PowerShell script to
+- Run automated PowerShell script to
 execute automated tests with Allure
 report generating by one command:
 ```
@@ -123,12 +134,12 @@ or
 ```
 pytest -m regression
 ```
-For this porpose specific test were marked (e.g. ` @pytest.mark.smoke`) and added to the `pytest.ini` file 
+For this purpose specific test were marked (e.g. ` @pytest.mark.smoke`) and added to the `pytest.ini` file 
 
 For the commands mentioned here (for running the specific tests) can be added flags and/or Allure directory to see more complex info.
 
 
-- run specific tests with Allure report by passing additional Pytest arguments for PowerShell sript:
+- run specific tests with Allure report by passing additional Pytest arguments for PowerShell script:
 
 - run smoke tests with Allure report:
 ```
